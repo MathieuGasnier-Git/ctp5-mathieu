@@ -1,0 +1,292 @@
+=== datacontract breaking payments.yaml payments_v2_PROPOSED.yaml ===
+Perspective: consumer
+Summary
+[ 1 Error ]  [ 4 Info ]
+╭──────────┬─────────┬─────────────────────────────────────────╮
+│ Severity │ Change  │ Field                                   │
+├──────────┼─────────┼─────────────────────────────────────────┤
+│ ERROR    │ Removed │ schema.payments.properties.amount       │
+│ INFO     │ Added   │ schema.payments.properties.amount_cents │
+│ INFO     │ Updated │ servers.batch_2                         │
+│ INFO     │ Updated │ servers.history                         │
+│ INFO     │ Updated │ version                                 │
+╰──────────┴─────────┴─────────────────────────────────────────╯
+
+Details
+╭──────────┬─────────┬───────────┬───────────────────────────────────────────────────────────────────┬────────────────────────────────┬────────────────────────────────┬────────────────────────────────╮
+│ Severity │ Change  │ Direction │ Path                                                              │ Old Value                      │ New Value                      │ Message                        │
+├──────────┼─────────┼───────────┼───────────────────────────────────────────────────────────────────┼────────────────────────────────┼────────────────────────────────┼────────────────────────────────┤
+│ ERROR    │ Removed │ loosens   │ schema.payments.properties.amount                                 │                                │                                │ Removed property amount        │
+│ INFO     │ Removed │           │ schema.payments.properties.amount.description                     │ Amount in EUROS with 2         │                                │ Removed contract at            │
+│          │         │           │                                                                   │ decimals, NOT cents.           │                                │ schema.payments.properties.am… │
+│ INFO     │ Removed │           │ schema.payments.properties.amount.logicalType                     │ number                         │                                │ Removed type at                │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Removed │           │ schema.payments.properties.amount.quality                         │                                │                                │ Removed contract at            │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Removed │           │ schema.payments.properties.amount.quality.[0]                     │                                │                                │ Removed quality rule at        │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Removed │           │ schema.payments.properties.amount.quality.[0].description         │ No single payment above 2,000  │                                │ Removed description of quality │
+│          │         │           │                                                                   │ EUR (a value in cents would be │                                │ rule '[0]' at                  │
+│          │         │           │                                                                   │ 100x too big)                  │                                │ schema.payments.properties.am… │
+│ INFO     │ Removed │           │ schema.payments.properties.amount.quality.[0].mustBe              │ 0                              │                                │ Removed mustBe of quality rule │
+│          │         │           │                                                                   │                                │                                │ '[0]' at                       │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Removed │           │ schema.payments.properties.amount.quality.[0].query               │ SELECT COUNT(*) FROM payments  │                                │ Removed query of quality rule  │
+│          │         │           │                                                                   │ WHERE amount > 2000 OR amount  │                                │ '[0]' at                       │
+│          │         │           │                                                                   │ <= 0                           │                                │ schema.payments.properties.am… │
+│ INFO     │ Removed │           │ schema.payments.properties.amount.quality.[0].type                │ sql                            │                                │ Removed type of quality rule   │
+│          │         │           │                                                                   │                                │                                │ '[0]' at                       │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Removed │           │ schema.payments.properties.amount.quality.[1]                     │                                │                                │ Removed quality rule at        │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Removed │           │ schema.payments.properties.amount.quality.[1].description         │ Average payment stays in the   │                                │ Removed description of quality │
+│          │         │           │                                                                   │ historical range (catches unit │                                │ rule '[1]' at                  │
+│          │         │           │                                                                   │ changes)                       │                                │ schema.payments.properties.am… │
+│ INFO     │ Removed │           │ schema.payments.properties.amount.quality.[1].mustBeBetween       │ [50, 500]                      │                                │ Removed mustBeBetween of       │
+│          │         │           │                                                                   │                                │                                │ quality rule '[1]' at          │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Removed │           │ schema.payments.properties.amount.quality.[1].query               │ SELECT AVG(amount) FROM        │                                │ Removed query of quality rule  │
+│          │         │           │                                                                   │ payments                       │                                │ '[1]' at                       │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Removed │           │ schema.payments.properties.amount.quality.[1].type                │ sql                            │                                │ Removed type of quality rule   │
+│          │         │           │                                                                   │                                │                                │ '[1]' at                       │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Removed │           │ schema.payments.properties.amount.required                        │ True                           │                                │ Removed requiredness at        │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Added   │ tightens  │ schema.payments.properties.amount_cents                           │                                │                                │ Added property amount_cents    │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.description               │                                │ Amount in euro CENTS           │ Added contract at              │
+│          │         │           │                                                                   │                                │ (integer).                     │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.logicalType               │                                │ integer                        │ Added type at                  │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.quality                   │                                │                                │ Added contract at              │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.quality.[0]               │                                │                                │ Added quality rule at          │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.quality.[0].description   │                                │ No single payment above 2,000  │ Added description of quality   │
+│          │         │           │                                                                   │                                │ EUR (a value in cents would be │ rule '[0]' at                  │
+│          │         │           │                                                                   │                                │ 100x too big)                  │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.quality.[0].mustBe        │                                │ 0                              │ Added mustBe of quality rule   │
+│          │         │           │                                                                   │                                │                                │ '[0]' at                       │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.quality.[0].query         │                                │ SELECT COUNT(*) FROM payments  │ Added query of quality rule    │
+│          │         │           │                                                                   │                                │ WHERE amount > 2000 OR amount  │ '[0]' at                       │
+│          │         │           │                                                                   │                                │ <= 0                           │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.quality.[0].type          │                                │ sql                            │ Added type of quality rule     │
+│          │         │           │                                                                   │                                │                                │ '[0]' at                       │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.quality.[1]               │                                │                                │ Added quality rule at          │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.quality.[1].description   │                                │ Average payment stays in the   │ Added description of quality   │
+│          │         │           │                                                                   │                                │ historical range (catches unit │ rule '[1]' at                  │
+│          │         │           │                                                                   │                                │ changes)                       │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.quality.[1].mustBeBetween │                                │ [50, 500]                      │ Added mustBeBetween of quality │
+│          │         │           │                                                                   │                                │                                │ rule '[1]' at                  │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.quality.[1].query         │                                │ SELECT AVG(amount) FROM        │ Added query of quality rule    │
+│          │         │           │                                                                   │                                │ payments                       │ '[1]' at                       │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.quality.[1].type          │                                │ sql                            │ Added type of quality rule     │
+│          │         │           │                                                                   │                                │                                │ '[1]' at                       │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.required                  │                                │ True                           │ Added requiredness at          │
+│          │         │           │                                                                   │                                │                                │ schema.payments.properties.am… │
+│ INFO     │ Updated │ untested  │ servers.batch_2.path                                              │ data/payments_batch_2.csv      │ payments_batch_2.csv           │ Changed contract at            │
+│          │         │           │                                                                   │                                │                                │ servers.batch_2.path from      │
+│          │         │           │                                                                   │                                │                                │ 'data/payments_batch_2.csv' to │
+│          │         │           │                                                                   │                                │                                │ 'payments_batch_2.csv'         │
+│ INFO     │ Updated │ untested  │ servers.history.path                                              │ data/payments.csv              │ ../shopfast-kit/data/payments… │ Changed contract at            │
+│          │         │           │                                                                   │                                │                                │ servers.history.path from      │
+│          │         │           │                                                                   │                                │                                │ 'data/payments.csv' to         │
+│          │         │           │                                                                   │                                │                                │ '../shopfast-kit/data/payment… │
+│ INFO     │ Updated │ untested  │ version                                                           │ 1.0.0                          │ 1.1.0                          │ Changed contract at version    │
+│          │         │           │                                                                   │                                │                                │ from '1.0.0' to '1.1.0'        │
+╰──────────┴─────────┴───────────┴───────────────────────────────────────────────────────────────────┴────────────────────────────────┴────────────────────────────────┴────────────────────────────────╯
+
+exit code: 1
+
+=== datacontract breaking payments.yaml payments_v1_1_nonbreaking.yaml ===
+Perspective: consumer
+Summary
+[ 5 Info ]
+╭──────────┬─────────┬────────────────────────────────────────────╮
+│ Severity │ Change  │ Field                                      │
+├──────────┼─────────┼────────────────────────────────────────────┤
+│ INFO     │ Updated │ schema.payments.properties.amount          │
+│ INFO     │ Added   │ schema.payments.properties.payment_channel │
+│ INFO     │ Updated │ servers.batch_2                            │
+│ INFO     │ Updated │ servers.history                            │
+│ INFO     │ Updated │ version                                    │
+╰──────────┴─────────┴────────────────────────────────────────────╯
+
+Details
+╭──────────┬─────────┬───────────┬────────────────────────────────────────────────────────┬───────────────────────────┬────────────────────────────────┬────────────────────────────────╮
+│ Severity │ Change  │ Direction │ Path                                                   │ Old Value                 │ New Value                      │ Message                        │
+├──────────┼─────────┼───────────┼────────────────────────────────────────────────────────┼───────────────────────────┼────────────────────────────────┼────────────────────────────────┤
+│ INFO     │ Updated │ untested  │ schema.payments.properties.amount.description          │ Amount in EUROS with 2    │ Amount in EUROS with 2         │ Changed contract at            │
+│          │         │           │                                                        │ decimals, NOT cents.      │ decimals - NOT cents.          │ schema.payments.properties.am… │
+│          │         │           │                                                        │                           │                                │ from 'Amount in EUROS with 2   │
+│          │         │           │                                                        │                           │                                │ decimals, NOT cents.' to       │
+│          │         │           │                                                        │                           │                                │ 'Amount in EUROS with 2        │
+│          │         │           │                                                        │                           │                                │ decimals - NOT cents.'         │
+│ INFO     │ Added   │ tightens  │ schema.payments.properties.payment_channel             │                           │                                │ Added property payment_channel │
+│ INFO     │ Added   │           │ schema.payments.properties.payment_channel.description │                           │ NEW optional field - web, app  │ Added contract at              │
+│          │         │           │                                                        │                           │ or marketplace.                │ schema.payments.properties.pa… │
+│ INFO     │ Added   │           │ schema.payments.properties.payment_channel.logicalType │                           │ string                         │ Added type at                  │
+│          │         │           │                                                        │                           │                                │ schema.payments.properties.pa… │
+│ INFO     │ Added   │           │ schema.payments.properties.payment_channel.required    │                           │ False                          │ Added requiredness at          │
+│          │         │           │                                                        │                           │                                │ schema.payments.properties.pa… │
+│ INFO     │ Updated │ untested  │ servers.batch_2.path                                   │ data/payments_batch_2.csv │ payments_batch_2.csv           │ Changed contract at            │
+│          │         │           │                                                        │                           │                                │ servers.batch_2.path from      │
+│          │         │           │                                                        │                           │                                │ 'data/payments_batch_2.csv' to │
+│          │         │           │                                                        │                           │                                │ 'payments_batch_2.csv'         │
+│ INFO     │ Updated │ untested  │ servers.history.path                                   │ data/payments.csv         │ ../shopfast-kit/data/payments… │ Changed contract at            │
+│          │         │           │                                                        │                           │                                │ servers.history.path from      │
+│          │         │           │                                                        │                           │                                │ 'data/payments.csv' to         │
+│          │         │           │                                                        │                           │                                │ '../shopfast-kit/data/payment… │
+│ INFO     │ Updated │ untested  │ version                                                │ 1.0.0                     │ 1.1.0                          │ Changed contract at version    │
+│          │         │           │                                                        │                           │                                │ from '1.0.0' to '1.1.0'        │
+╰──────────┴─────────┴───────────┴────────────────────────────────────────────────────────┴───────────────────────────┴────────────────────────────────┴────────────────────────────────╯
+
+exit code: 0
+
+=== datacontract changelog payments.yaml payments_v2_PROPOSED.yaml ===
+Summary
+[ 1 Added ]  [ 3 Updated ]  [ 1 Removed ]
+╭─────────┬─────────────────────────────────────────╮
+│ Change  │ Field                                   │
+├─────────┼─────────────────────────────────────────┤
+│ Removed │ schema.payments.properties.amount       │
+│ Added   │ schema.payments.properties.amount_cents │
+│ Updated │ servers.batch_2                         │
+│ Updated │ servers.history                         │
+│ Updated │ version                                 │
+╰─────────┴─────────────────────────────────────────╯
+
+Details
+╭─────────┬───────────────────────────────────────────────────────────────────┬────────────────────────────────┬────────────────────────────────╮
+│ Change  │ Path                                                              │ Old Value                      │ New Value                      │
+├─────────┼───────────────────────────────────────────────────────────────────┼────────────────────────────────┼────────────────────────────────┤
+│ Removed │ schema.payments.properties.amount                                 │                                │                                │
+│ Removed │ schema.payments.properties.amount.description                     │ Amount in EUROS with 2         │                                │
+│         │                                                                   │ decimals, NOT cents.           │                                │
+│ Removed │ schema.payments.properties.amount.logicalType                     │ number                         │                                │
+│ Removed │ schema.payments.properties.amount.quality                         │                                │                                │
+│ Removed │ schema.payments.properties.amount.quality.[0]                     │                                │                                │
+│ Removed │ schema.payments.properties.amount.quality.[0].description         │ No single payment above 2,000  │                                │
+│         │                                                                   │ EUR (a value in cents would be │                                │
+│         │                                                                   │ 100x too big)                  │                                │
+│ Removed │ schema.payments.properties.amount.quality.[0].mustBe              │ 0                              │                                │
+│ Removed │ schema.payments.properties.amount.quality.[0].query               │ SELECT COUNT(*) FROM payments  │                                │
+│         │                                                                   │ WHERE amount > 2000 OR amount  │                                │
+│         │                                                                   │ <= 0                           │                                │
+│ Removed │ schema.payments.properties.amount.quality.[0].type                │ sql                            │                                │
+│ Removed │ schema.payments.properties.amount.quality.[1]                     │                                │                                │
+│ Removed │ schema.payments.properties.amount.quality.[1].description         │ Average payment stays in the   │                                │
+│         │                                                                   │ historical range (catches unit │                                │
+│         │                                                                   │ changes)                       │                                │
+│ Removed │ schema.payments.properties.amount.quality.[1].mustBeBetween       │ [50, 500]                      │                                │
+│ Removed │ schema.payments.properties.amount.quality.[1].query               │ SELECT AVG(amount) FROM        │                                │
+│         │                                                                   │ payments                       │                                │
+│ Removed │ schema.payments.properties.amount.quality.[1].type                │ sql                            │                                │
+│ Removed │ schema.payments.properties.amount.required                        │ True                           │                                │
+│ Added   │ schema.payments.properties.amount_cents                           │                                │                                │
+│ Added   │ schema.payments.properties.amount_cents.description               │                                │ Amount in euro CENTS           │
+│         │                                                                   │                                │ (integer).                     │
+│ Added   │ schema.payments.properties.amount_cents.logicalType               │                                │ integer                        │
+│ Added   │ schema.payments.properties.amount_cents.quality                   │                                │                                │
+│ Added   │ schema.payments.properties.amount_cents.quality.[0]               │                                │                                │
+│ Added   │ schema.payments.properties.amount_cents.quality.[0].description   │                                │ No single payment above 2,000  │
+│         │                                                                   │                                │ EUR (a value in cents would be │
+│         │                                                                   │                                │ 100x too big)                  │
+│ Added   │ schema.payments.properties.amount_cents.quality.[0].mustBe        │                                │ 0                              │
+│ Added   │ schema.payments.properties.amount_cents.quality.[0].query         │                                │ SELECT COUNT(*) FROM payments  │
+│         │                                                                   │                                │ WHERE amount > 2000 OR amount  │
+│         │                                                                   │                                │ <= 0                           │
+│ Added   │ schema.payments.properties.amount_cents.quality.[0].type          │                                │ sql                            │
+│ Added   │ schema.payments.properties.amount_cents.quality.[1]               │                                │                                │
+│ Added   │ schema.payments.properties.amount_cents.quality.[1].description   │                                │ Average payment stays in the   │
+│         │                                                                   │                                │ historical range (catches unit │
+│         │                                                                   │                                │ changes)                       │
+│ Added   │ schema.payments.properties.amount_cents.quality.[1].mustBeBetween │                                │ [50, 500]                      │
+│ Added   │ schema.payments.properties.amount_cents.quality.[1].query         │                                │ SELECT AVG(amount) FROM        │
+│         │                                                                   │                                │ payments                       │
+│ Added   │ schema.payments.properties.amount_cents.quality.[1].type          │                                │ sql                            │
+│ Added   │ schema.payments.properties.amount_cents.required                  │                                │ True                           │
+│ Updated │ servers.batch_2.path                                              │ data/payments_batch_2.csv      │ payments_batch_2.csv           │
+│ Updated │ servers.history.path                                              │ data/payments.csv              │ ../shopfast-kit/data/payments… │
+│ Updated │ version                                                           │ 1.0.0                          │ 1.1.0                          │
+╰─────────┴───────────────────────────────────────────────────────────────────┴────────────────────────────────┴────────────────────────────────╯
+exit code: 0
+
+=== datacontract breaking payments.yaml payments_v1_1_0_cents.yaml ===
+Perspective: consumer
+Summary
+[ 4 Info ]
+╭──────────┬─────────┬─────────────────────────────────────────╮
+│ Severity │ Change  │ Field                                   │
+├──────────┼─────────┼─────────────────────────────────────────┤
+│ INFO     │ Updated │ description                             │
+│ INFO     │ Updated │ schema.payments.properties.amount       │
+│ INFO     │ Added   │ schema.payments.properties.amount_cents │
+│ INFO     │ Updated │ version                                 │
+╰──────────┴─────────┴─────────────────────────────────────────╯
+
+Details
+╭──────────┬─────────┬───────────┬─────────────────────────────────────────────────────────────────┬──────────────────────────────┬────────────────────────────────┬────────────────────────────────╮
+│ Severity │ Change  │ Direction │ Path                                                            │ Old Value                    │ New Value                      │ Message                        │
+├──────────┼─────────┼───────────┼─────────────────────────────────────────────────────────────────┼──────────────────────────────┼────────────────────────────────┼────────────────────────────────┤
+│ INFO     │ Updated │ untested  │ description.limitations                                         │ Amounts are in EUROS with 2  │ Amounts are in EUROS with 2    │ Changed contract at            │
+│          │         │           │                                                                 │ decimals. Changing the unit, │ decimals. Changing the unit,   │ description.limitations from   │
+│          │         │           │                                                                 │ the type or the name of a    │ the type or the name of a      │ 'Amounts are in EUROS with 2   │
+│          │         │           │                                                                 │ field is a BREAKING change   │ field is a BREAKING change     │ decimals. Changing the unit,   │
+│          │         │           │                                                                 │ (major version).             │ (major version). amount_cents  │ the type or the name of a      │
+│          │         │           │                                                                 │                              │ is added here to prepare the   │ field is a BREAKING change     │
+│          │         │           │                                                                 │                              │ move to cents, see             │ (major version).' to 'Amounts  │
+│          │         │           │                                                                 │                              │ amount.description.            │ are in EUROS with 2 decimals.  │
+│          │         │           │                                                                 │                              │                                │ Changing the unit, the type or │
+│          │         │           │                                                                 │                              │                                │ the name of a field is a       │
+│          │         │           │                                                                 │                              │                                │ BREAKING change (major         │
+│          │         │           │                                                                 │                              │                                │ version). amount_cents is      │
+│          │         │           │                                                                 │                              │                                │ added here to prepare the move │
+│          │         │           │                                                                 │                              │                                │ to cents, see                  │
+│          │         │           │                                                                 │                              │                                │ amount.description.'           │
+│ INFO     │ Updated │ untested  │ schema.payments.properties.amount.description                   │ Amount in EUROS with 2       │ Deprecated, removed in 2.0.0   │ Changed contract at            │
+│          │         │           │                                                                 │ decimals, NOT cents.         │ on 2027-02-01. Use             │ schema.payments.properties.am… │
+│          │         │           │                                                                 │                              │ amount_cents. Amount in EUROS  │ from 'Amount in EUROS with 2   │
+│          │         │           │                                                                 │                              │ with 2 decimals, NOT cents.    │ decimals, NOT cents.' to       │
+│          │         │           │                                                                 │                              │                                │ 'Deprecated, removed in 2.0.0  │
+│          │         │           │                                                                 │                              │                                │ on 2027-02-01. Use             │
+│          │         │           │                                                                 │                              │                                │ amount_cents. Amount in EUROS  │
+│          │         │           │                                                                 │                              │                                │ with 2 decimals, NOT cents.'   │
+│ INFO     │ Added   │ tightens  │ schema.payments.properties.amount_cents                         │                              │                                │ Added property amount_cents    │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.description             │                              │ Amount in euro CENTS           │ Added contract at              │
+│          │         │           │                                                                 │                              │ (integer). New field, filled   │ schema.payments.properties.am… │
+│          │         │           │                                                                 │                              │ in parallel with amount from   │                                │
+│          │         │           │                                                                 │                              │ 1.1.0. Will become required in │                                │
+│          │         │           │                                                                 │                              │ 2.0.0.                         │                                │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.logicalType             │                              │ integer                        │ Added type at                  │
+│          │         │           │                                                                 │                              │                                │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.quality                 │                              │                                │ Added contract at              │
+│          │         │           │                                                                 │                              │                                │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.quality.[0]             │                              │                                │ Added quality rule at          │
+│          │         │           │                                                                 │                              │                                │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.quality.[0].description │                              │ When filled, amount_cents must │ Added description of quality   │
+│          │         │           │                                                                 │                              │ equal ROUND(amount * 100)      │ rule '[0]' at                  │
+│          │         │           │                                                                 │                              │                                │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.quality.[0].mustBe      │                              │ 0                              │ Added mustBe of quality rule   │
+│          │         │           │                                                                 │                              │                                │ '[0]' at                       │
+│          │         │           │                                                                 │                              │                                │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.quality.[0].query       │                              │ SELECT COUNT(*) FROM payments  │ Added query of quality rule    │
+│          │         │           │                                                                 │                              │ WHERE amount_cents IS NOT NULL │ '[0]' at                       │
+│          │         │           │                                                                 │                              │ AND amount_cents !=            │ schema.payments.properties.am… │
+│          │         │           │                                                                 │                              │ ROUND(amount * 100)            │                                │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.quality.[0].type        │                              │ sql                            │ Added type of quality rule     │
+│          │         │           │                                                                 │                              │                                │ '[0]' at                       │
+│          │         │           │                                                                 │                              │                                │ schema.payments.properties.am… │
+│ INFO     │ Added   │           │ schema.payments.properties.amount_cents.required                │                              │ False                          │ Added requiredness at          │
+│          │         │           │                                                                 │                              │                                │ schema.payments.properties.am… │
+│ INFO     │ Updated │ untested  │ version                                                         │ 1.0.0                        │ 1.1.0                          │ Changed contract at version    │
+│          │         │           │                                                                 │                              │                                │ from '1.0.0' to '1.1.0'        │
+╰──────────┴─────────┴───────────┴─────────────────────────────────────────────────────────────────┴──────────────────────────────┴────────────────────────────────┴────────────────────────────────╯
+
+exit code: 0

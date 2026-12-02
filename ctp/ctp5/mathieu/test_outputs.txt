@@ -1,0 +1,125 @@
+=== datacontract lint payments.yaml ===
+╭────────┬────────────────────────────────────────────┬───────┬─────────╮
+│ Result │ Check                                      │ Field │ Details │
+├────────┼────────────────────────────────────────────┼───────┼─────────┤
+│ passed │ Data contract is valid against ODCS v3.2.0 │       │         │
+╰────────┴────────────────────────────────────────────┴───────┴─────────╯
+🟢 Data contract is valid. Ran 1 checks. Took 0.00612 seconds.
+
+=== datacontract test --server history payments.yaml ===
+Testing payments.yaml
+Server: history (type=local, format=csv, path=data/payments.csv)
+╭────────┬────────────────────────────────────────────┬──────────────┬─────────╮
+│ Result │ Check                                      │ Field        │ Details │
+├────────┼────────────────────────────────────────────┼──────────────┼─────────┤
+│ passed │ Check that model payments has row_count >  │              │         │
+│        │ 100                                        │              │         │
+│ passed │ Check that field 'amount' is present       │ amount       │         │
+│ passed │ Check that field amount has no missing     │ amount       │         │
+│        │ values                                     │              │         │
+│ passed │ No single payment above 2,000 EUR (a value │ amount       │         │
+│        │ in cents would be 100x too big)            │              │         │
+│ passed │ Average payment stays in the historical    │ amount       │         │
+│        │ range (catches unit changes)               │              │         │
+│ passed │ Check that field 'card_last4' is present   │ card_last4   │         │
+│ passed │ Check that field 'currency' is present     │ currency     │         │
+│ passed │ Check that field currency has no missing   │ currency     │         │
+│        │ values                                     │              │         │
+│ passed │ Check that field currency has              │ currency     │         │
+│        │ invalid_count = 0                          │              │         │
+│ passed │ Check that field 'method' is present       │ method       │         │
+│ passed │ Check that field method has no missing     │ method       │         │
+│        │ values                                     │              │         │
+│ passed │ Check that field method has invalid_count  │ method       │         │
+│        │ = 0                                        │              │         │
+│ passed │ Check that field 'order_id' is present     │ order_id     │         │
+│ passed │ Check that field order_id has no missing   │ order_id     │         │
+│        │ values                                     │              │         │
+│ passed │ Check that field 'payment_date' is present │ payment_date │         │
+│ passed │ Check that field payment_date has no       │ payment_date │         │
+│        │ missing values                             │              │         │
+│ passed │ Check that field 'payment_id' is present   │ payment_id   │         │
+│ passed │ Check that field payment_id has no missing │ payment_id   │         │
+│        │ values                                     │              │         │
+│ passed │ Check that unique field payment_id has no  │ payment_id   │         │
+│        │ duplicate values                           │              │         │
+│ passed │ Check that field 'status' is present       │ status       │         │
+│ passed │ Check that field status has no missing     │ status       │         │
+│        │ values                                     │              │         │
+│ passed │ Check that field status has invalid_count  │ status       │         │
+│        │ = 0                                        │              │         │
+╰────────┴────────────────────────────────────────────┴──────────────┴─────────╯
+🟢 Data contract is valid. Ran 22 checks. Took 0.889796 seconds.
+exit code: 0
+
+=== datacontract test --server batch_2 payments.yaml ===
+Testing payments.yaml
+Server: batch_2 (type=local, format=csv, path=data/payments_batch_2.csv)
+╭────────┬──────────────────────────┬──────────────┬───────────────────────────╮
+│ Result │ Check                    │ Field        │ Details                   │
+├────────┼──────────────────────────┼──────────────┼───────────────────────────┤
+│ failed │ No single payment above  │ amount       │ Actual custom_sql(amount) │
+│        │ 2,000 EUR (a value in    │              │ was 587, expected = 0     │
+│        │ cents would be 100x too  │              │                           │
+│        │ big)                     │              │                           │
+│ failed │ Average payment stays in │ amount       │ Actual custom_sql(amount) │
+│        │ the historical range     │              │ was 18922.693333333333,   │
+│        │ (catches unit changes)   │              │ expected between 50 and   │
+│        │                          │              │ 500                       │
+│ passed │ Check that model         │              │                           │
+│        │ payments has row_count > │              │                           │
+│        │ 100                      │              │                           │
+│ passed │ Check that field         │ amount       │                           │
+│        │ 'amount' is present      │              │                           │
+│ passed │ Check that field amount  │ amount       │                           │
+│        │ has no missing values    │              │                           │
+│ passed │ Check that field         │ card_last4   │                           │
+│        │ 'card_last4' is present  │              │                           │
+│ passed │ Check that field         │ currency     │                           │
+│        │ 'currency' is present    │              │                           │
+│ passed │ Check that field         │ currency     │                           │
+│        │ currency has no missing  │              │                           │
+│        │ values                   │              │                           │
+│ passed │ Check that field         │ currency     │                           │
+│        │ currency has             │              │                           │
+│        │ invalid_count = 0        │              │                           │
+│ passed │ Check that field         │ method       │                           │
+│        │ 'method' is present      │              │                           │
+│ passed │ Check that field method  │ method       │                           │
+│        │ has no missing values    │              │                           │
+│ passed │ Check that field method  │ method       │                           │
+│        │ has invalid_count = 0    │              │                           │
+│ passed │ Check that field         │ order_id     │                           │
+│        │ 'order_id' is present    │              │                           │
+│ passed │ Check that field         │ order_id     │                           │
+│        │ order_id has no missing  │              │                           │
+│        │ values                   │              │                           │
+│ passed │ Check that field         │ payment_date │                           │
+│        │ 'payment_date' is        │              │                           │
+│        │ present                  │              │                           │
+│ passed │ Check that field         │ payment_date │                           │
+│        │ payment_date has no      │              │                           │
+│        │ missing values           │              │                           │
+│ passed │ Check that field         │ payment_id   │                           │
+│        │ 'payment_id' is present  │              │                           │
+│ passed │ Check that field         │ payment_id   │                           │
+│        │ payment_id has no        │              │                           │
+│        │ missing values           │              │                           │
+│ passed │ Check that unique field  │ payment_id   │                           │
+│        │ payment_id has no        │              │                           │
+│        │ duplicate values         │              │                           │
+│ passed │ Check that field         │ status       │                           │
+│        │ 'status' is present      │              │                           │
+│ passed │ Check that field status  │ status       │                           │
+│        │ has no missing values    │              │                           │
+│ passed │ Check that field status  │ status       │                           │
+│        │ has invalid_count = 0    │              │                           │
+╰────────┴──────────────────────────┴──────────────┴───────────────────────────╯
+🔴 Data contract is invalid, found the following errors:
+1) amount No single payment above 2,000 EUR (a value in cents would be 100x too 
+big): Actual custom_sql(amount) was 587, expected = 0
+2) amount Average payment stays in the historical range (catches unit changes): 
+Actual custom_sql(amount) was 18922.693333333333, expected between 50 and 500
+See https://cli.datacontract.com/reference/local for local connection, 
+authentication, and type mapping options.
+exit code: 1
